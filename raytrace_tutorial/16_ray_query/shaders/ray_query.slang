@@ -216,7 +216,7 @@ HitState getHitState(const GltfMesh mesh, float2 barycentricCoords, float4x3 wor
 
   // Calculate geometric normal from triangle edges (face normal)
   float3 geonrmObj = normalize(cross(pos1 - pos0, pos2 - pos0));
-  hit.geonrm       = normalize(mul(float4(geonrmObj, 0.0), objectToWorld4x3).xyz);
+  hit.geonrm       = normalize(mul(worldToObject4x3, geonrmObj).xyz);
   // Ensure geometric normal faces towards the ray origin (front-facing)
   if(dot(hit.geonrm, worldRayDirection) > 0.0f)
     hit.geonrm = -hit.geonrm;  // Flip if back-facing
